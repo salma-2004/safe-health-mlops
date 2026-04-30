@@ -45,9 +45,6 @@ jobs:
       - name: Build Docker Image
         run: docker build -t safe-health .
 
-      - name: Simulate Failure Log
-        run: exit 1
-
       - name: Save Logs
         if: failure()
         run: |
