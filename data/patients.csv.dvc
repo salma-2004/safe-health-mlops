@@ -1,0 +1,5 @@
+outs:
+- md5: 1186b33cf5df9664a68cab3969b15a37
+  size: 73
+  hash: md5
+  path: patients.csv
