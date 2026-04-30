@@ -9,6 +9,7 @@ on:
       - "v*"
 
 jobs:
+
   integrity-audit:
     name: Integrity Audit
     runs-on: ubuntu-latest
@@ -26,8 +27,15 @@ jobs:
         run: |
           pip install pandas dvc
 
+      - name: Pull Data From DVC
+        run: dvc pull
+
+      - name: Verify DVC Status
+        run: dvc status
+
       - name: Run Data Check
         run: python scripts/check_data.py
+
 
   forensic-build:
     name: Forensic Build
@@ -45,18 +53,6 @@ jobs:
       - name: Build Docker Image
         run: docker build -t safe-health .
 
-      - name: Save Logs
-        if: failure()
-        run: |
-          mkdir logs
-          echo "Docker build failed" > logs/build.log
-
-      - name: Upload Artifact
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-crash-logs
-          path: logs/build.log
 
   production-promotion:
     name: Production Promotion
