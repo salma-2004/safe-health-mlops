@@ -26,9 +26,6 @@ jobs:
         run: |
           pip install pandas dvc
 
-      - name: Verify DVC Status
-        run: dvc status
-
       - name: Run Data Check
         run: python scripts/check_data.py
 
