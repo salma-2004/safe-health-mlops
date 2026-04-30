@@ -9,7 +9,6 @@ on:
       - "v*"
 
 jobs:
-
   integrity-audit:
     name: Integrity Audit
     runs-on: ubuntu-latest
@@ -27,15 +26,11 @@ jobs:
         run: |
           pip install pandas dvc
 
-      - name: Pull Data From DVC
-        run: dvc pull
-
       - name: Verify DVC Status
         run: dvc status
 
       - name: Run Data Check
         run: python scripts/check_data.py
-
 
   forensic-build:
     name: Forensic Build
@@ -52,7 +47,6 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t safe-health .
-
 
   production-promotion:
     name: Production Promotion
